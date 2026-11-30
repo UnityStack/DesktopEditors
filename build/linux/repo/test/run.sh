@@ -60,8 +60,8 @@ TAG=${TAG:-v9.3.6-ce.rc.1}
 GH_REPO=${GH_REPO:-UnityStack/DesktopEditors}
 CACHE=${CACHE:-${TMPDIR:-/tmp}/eo-assets}
 NGINX_CONF=${NGINX_CONF:-$HOME/DevOps/unitystack-customer/customer-fluxcd/fluxcd-org-apps/packages/files/nginx.conf}
-# The image fluxcd-org-apps deploys.
-NGINX_IMAGE=${NGINX_IMAGE:-nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03}
+# The image fluxcd-org-apps deploys, run below as its Deployment runs it.
+NGINX_IMAGE=${NGINX_IMAGE:-nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900}
 INSTALL=${INSTALL:-full}
 case "$INSTALL" in full|download) ;; *) echo "INSTALL must be full or download" >&2; exit 1 ;; esac
 HOST=packages.unitystack.eu
@@ -193,7 +193,9 @@ docker network create "$id" >/dev/null
 docker run -d --name "$id-pages" --network "$id" --network-alias pages \
   -v "$WORK/site:/usr/share/nginx/html/DesktopEditors:ro" nginx:1.27-alpine >/dev/null
 docker run -d --name "$id-nginx" --network "$id" --network-alias "$HOST" \
-  -v "$WORK/nginx.conf:/etc/nginx/nginx.conf:ro" --tmpfs /tmp "$NGINX_IMAGE" >/dev/null
+  --user 101:101 --read-only --cap-drop ALL --tmpfs /tmp:uid=101,gid=101 \
+  -v "$WORK/nginx.conf:/etc/nginx/nginx.conf:ro" \
+  --entrypoint nginx "$NGINX_IMAGE" -g "daemon off;" >/dev/null
 sleep 2
 docker logs "$id-nginx" 2>&1 | grep -iE 'emerg|error' && { echo "nginx failed to start"; exit 1; }
 
