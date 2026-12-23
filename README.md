@@ -34,9 +34,9 @@ zypper check every package from the repositories against UnityStack's key (downl
 are covered by the signed checksums and, for `.rpm`, by `rpm -K`). Upstream also points to
 signed builds under the **Nextcloud Office** name, published by Nextcloud.
 
-Report problems with the Community Edition's builds, signatures, packages or updates in this
-repository's [issues](https://github.com/UnityStack/DesktopEditors/issues), and problems in the
-editors themselves to the [Euro-Office project](https://github.com/Euro-Office/DesktopEditors/issues).
+This repository has no issue tracker. Report problems in the
+[Euro-Office project's issues](https://github.com/Euro-Office/DesktopEditors/issues); see
+[Issues and contributions](#issues-and-contributions).
 
 ## Welcome to the Desktop Editors repo!
 

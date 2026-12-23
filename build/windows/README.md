@@ -337,9 +337,10 @@ identifier and publisher name:
   `AppsAndFeaturesEntries` lists it as the installer writes it. Installing
   one build replaces the other. That is intended: users choose which
   publisher they install from.
-- **Releases and support:**
-  https://github.com/UnityStack/DesktopEditors/releases and
-  https://github.com/UnityStack/DesktopEditors/issues
+- **Releases:** https://github.com/UnityStack/DesktopEditors/releases
+- **Issues:** this repository has no issue tracker; `PublisherSupportUrl`
+  is the Euro-Office project's tracker,
+  https://github.com/Euro-Office/DesktopEditors/issues
 ```
 
 The facts behind it, as of upstream v9.3.8 (checked 2026-11-16): the security directory of
@@ -368,10 +369,7 @@ winget-pkgs also checks that the installer URLs can be reached from the publishe
 3. **The environment `winget`** in this repository's settings, with
    deployment branches limited to `main`, and the token as its secret
    `WINGET_TOKEN`.
-4. **Issues enabled on this repository.** The manifests' `PublisherSupportUrl`
-   is <https://github.com/UnityStack/DesktopEditors/issues>, which returns 404
-   while Issues are turned off in the repository settings.
-5. **The installers can be found from the package page.** winget-pkgs
+4. **The installers can be found from the package page.** winget-pkgs
    requires that installer URLs can be found from the publisher's site. The
    manifests' `PackageUrl` is this repository, whose *Releases* list the
    installers. <https://euro-office.org> does not resolve yet, and its source

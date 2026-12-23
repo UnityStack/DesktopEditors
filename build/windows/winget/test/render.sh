@@ -78,7 +78,7 @@ grep -qx 'ReleaseNotesUrl: https://github.com/UnityStack/DesktopEditors/releases
 grep -q 'not affiliated with the Euro-Office project' "$l" || fail "affiliation note"
 # euro-office.org does not resolve yet (build/windows/README.md, "One-time setup").
 grep -qx 'PackageUrl: https://github.com/UnityStack/DesktopEditors' "$l" || fail "PackageUrl"
-grep -qx 'PublisherSupportUrl: https://github.com/UnityStack/DesktopEditors/issues' "$l" || fail "PublisherSupportUrl"
+grep -qx 'PublisherSupportUrl: https://github.com/Euro-Office/DesktopEditors/issues' "$l" || fail "PublisherSupportUrl"
 ok "final release v9.3.6-ce -> 9.3.6.0"
 
 if [ -n "${SCHEMA_DIR:-}" ]; then

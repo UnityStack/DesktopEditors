@@ -5,7 +5,7 @@ PackageVersion: @VERSION@
 PackageLocale: en-US
 Publisher: UnityStack GmbH
 PublisherUrl: https://unitystack.eu
-PublisherSupportUrl: https://github.com/UnityStack/DesktopEditors/issues
+PublisherSupportUrl: https://github.com/Euro-Office/DesktopEditors/issues
 PackageName: Euro-Office Community Edition
 PackageUrl: https://github.com/UnityStack/DesktopEditors
 License: AGPL-3.0-only
