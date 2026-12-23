@@ -158,21 +158,14 @@ Then head to the build docs:
 * **[build/linux/](./build/linux/README.md)** — the Linux build (Docker / `docker buildx bake`).
 * **[build/macos/](./build/macos/README.md)** — the macOS build (native CMake + Xcode).
 
-## Get involved 🤝
+## Issues and contributions
 
-Contributions are welcome! Whether it's a bug report, a feature idea, a
-translation, or a pull request, here's how to take part:
-
-* **Found a bug or have an idea?** Open an [issue](https://github.com/Euro-Office/DesktopEditors/issues)
-  and describe what you ran into or what you'd like to see.
-* **Want to contribute code?** Fork the relevant [component](#components-) repo,
-  make your change, and open a pull request. For build changes, see the
-  [build docs](./build/README.md) above.
-* **Want to help translate?** Localization improvements are always appreciated —
-  see 
-  the editors' interface translations.
-
-Please keep contributions compatible with the project's AGPL v3 license.
+This repository is UnityStack's fork of Euro-Office Desktop Editors.
+It takes no issues, and UnityStack accepts no code contributions from
+outside UnityStack.
+Report bugs and ideas in the official Euro-Office repository:
+<https://github.com/Euro-Office/DesktopEditors/issues>.
+Security problems: see [SECURITY.md](SECURITY.md).
 
 ## License 📄
 
